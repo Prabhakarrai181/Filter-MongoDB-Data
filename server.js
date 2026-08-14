@@ -7,19 +7,52 @@ app.use(express.json())
 dbConnect();
 const PORT=9000;
 app.post('/paper',async(req,res)=>{
-    const {subject,year,semester,branch,examYear}=req.body;
-    const data=new paperModel({
+
+    try{
+        const {subject,year,semester,branch,examYear}=req.body;
+        const data=new paperModel({
         subject,year,semester,branch,examYear
     })
     const result=await data.save();
-    res.send(result);
+    // res.send(result);
+    res.status(200).json({
+        status:'Success',
+        data:result
+    })
+    
+
+    }catch(error){
+        res.status(500).json({
+        status:'fail',
+        message:"Something Went Wrong in server"
+    })
+
+    }
+    
 
 })
 //Filter by Query
 app.get("/paper",async(req,res)=>{
-    console.log(req.query)
-    const result=await paperModel.find(req.query);
-    res.send(result);
+
+    try{
+       console.log(req.query)
+       const result=await paperModel.find(req.query);
+        res.status(200).json({
+        status:'Success',
+        data:{
+            result
+        }
+    })
+    //res.send(result);
+    }
+    catch(err){
+        res.status(500).json({
+        status:'Fail',
+        message:"Something Wrong in Server"
+    })
+
+    }
+  
 })
 
 //filter by body keywords
